@@ -212,7 +212,7 @@ read from a steady screen away from that row.
 
 ## Safety
 
-- Never send ‹ and › together. On these fridges that combination opens test
-  mode (forces the compressor on for 24 h), demo mode (stops cooling) and the
-  engineer menu. The component can only send one of ○, ‹ or › at a time.
+- Never send ‹ and › together. Holding both opens hidden service and
+  demonstration modes that change how the fridge cools. The component can
+  only send one of ○, ‹ or › at a time.
 - Never connect anything to the 12 V or buzzer pins of CN01.

@@ -407,8 +407,8 @@ bool SamsungFridge::inject_key(int code, int polls, int touch_b1) {
     return false;
   }
   // Hard safety block: only the three single keys may ever be injected. Combinations such as ‹ + › open
-  // the service menus (forced-compressor test mode, demo mode that stops cooling), so any other code,
-  // including two keys OR-ed together, is refused. Engineer mode is for entering by hand only.
+  // hidden service and demonstration modes that change how the fridge cools, so any other code,
+  // including two keys OR-ed together, is refused.
   if (code != KEY_SELECT && code != KEY_RIGHT && code != KEY_LEFT) {
     ESP_LOGE(TAG, "inject_key(0x%02X) refused: only single keys 0x10, 0x02, 0x80 are allowed", code & 0xFF);
     return false;

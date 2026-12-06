@@ -8,11 +8,27 @@ An ESP32 replaces the door display on the display bus (CN01) and becomes a
 panel keys itself, checking the screen after every press. The fridge door
 can stay closed.
 
-> ⚠️ **Use at your own risk.** This is an unofficial, reverse-engineered
-> integration that is not affiliated with or endorsed by Samsung. The main
-> board sits next to mains wiring: unplug the fridge before opening it. Only
-> single ○, ‹ and › presses are ever sent, and every change is verified on the
-> panel (see [docs/protocol.md](docs/protocol.md)).
+> ⚠️ **Safety: read before you start.**
+>
+> - Installing this means opening the fridge's back cover. Inside are **mains
+>   voltage** and a 12 V supply. **Unplug the fridge** before touching
+>   anything, and only do this if you are competent with electrical work.
+> - Opening or modifying the fridge **may void its warranty**.
+> - Wiring mistakes can damage the fridge. During development, a connector
+>   wired the wrong way round damaged the 12 V supply of the display port on
+>   the main board. Follow [docs/hardware.md](docs/hardware.md) and bench test
+>   first.
+> - A fridge keeps food safe. Check that it is still cooling after any change,
+>   and keep the **Key injection** switch off if you only want to read.
+> - Everything here is provided **as is, without warranty of any kind**, and
+>   you use it **at your own risk** (see [LICENSE](LICENSE)).
+
+> **Not affiliated with Samsung.** This is an independent, unofficial project
+> made by observing the signals between the fridge's own parts. It is not
+> affiliated with, endorsed by or supported by Samsung. "Samsung" and model
+> names are trademarks of their respective owners and are used only to say
+> which appliances this works with. No Samsung firmware, documents or logos are
+> included.
 
 ## Features
 
@@ -37,7 +53,7 @@ can stay closed.
 ## Compatibility
 
 Developed and tested on an **SRF5300SD** (main board
-DA92-01364D). Samsung's 2021 RF-series French-door fridges (RF18A to RF57B
+DA92-01364D). Other Samsung RF-series French-door fridges from around 2021 (RF18A to RF57B
 families) use the same style of door display with ○ ‹ › keys and will likely
 work. Reports from other models are welcome.
 
@@ -200,4 +216,6 @@ note what the panel shows at the same moment, and open an issue.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). Provided as is, without warranty. Samsung and
+its model names are trademarks of Samsung Electronics; this project is not
+affiliated with or endorsed by Samsung.

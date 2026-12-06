@@ -1,7 +1,9 @@
 # Hardware, wiring and installation
 
 > ⚠️ The main board is behind the fridge's back cover, next to mains wiring.
-> **Unplug the fridge** before you open it or touch any wiring.
+> **Unplug the fridge** before you open it or touch any wiring. Opening the
+> fridge may void its warranty, and wiring mistakes can damage it. You do
+> this at your own risk.
 
 ## What you need
 
