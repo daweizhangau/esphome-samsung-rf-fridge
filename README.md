@@ -44,9 +44,13 @@ work. Reports from other models are welcome.
 ## Hardware
 
 An ESP32 dev board, a 12 V → 5 V step-down module and a few capacitors and
-resistors. The display is unplugged, and the ESP32 connects to the display
-harness at the main board with **three wires**: main board TX → GPIO16,
-GPIO17 → main board RX, and GND.
+resistors, all connected to the display harness at the main board:
+
+- **Option A, virtual display (tested):** the display is unplugged. The
+  ESP32 uses the main board's TX (→ GPIO16), RX (← GPIO17), GND and 12 V.
+- **Option B, keep the display (not tested yet):** the display stays
+  connected and its key presses are forwarded through the ESP32 (display TX
+  → GPIO32).
 
 **Read [docs/hardware.md](docs/hardware.md) before wiring anything.** It has
 the parts list, the wiring and power diagrams, how to identify each wire, and
@@ -119,7 +123,7 @@ Requires ESPHome with the `esp-idf` framework on a classic ESP32.
 | `inline` | `false` | `true`: the ESP32 answers the main board's polls (display unplugged). Required for control. `false`: listen only, in parallel with the display. |
 | `bus_rx_pin` | `16` | Input from the main board's TX |
 | `main_tx_pin` | `17` | Output to the main board's RX (inline only; leave unconnected otherwise) |
-| `display_rx_pin` | `32` | Input from a physical display's TX, if one is still connected (forwards its key presses) |
+| `display_rx_pin` | `32` | Input from a physical display's TX (Option B, untested): its key presses are forwarded |
 | `keep_celsius` | `true` | Switch the panel back to °C if it is ever set to °F |
 
 ### Entities
