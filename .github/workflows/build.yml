@@ -1,0 +1,27 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ESPHome
+        run: pip install esphome
+      - name: Create dummy secrets
+        working-directory: example
+        run: |
+          cp secrets.yaml.example secrets.yaml
+          sed -i "s|REPLACE_WITH_BASE64_32_BYTE_KEY|$(openssl rand -base64 32)|; s|REPLACE_ME|ci-placeholder|g" secrets.yaml
+      - name: Validate
+        working-directory: example
+        run: esphome config samsung-fridge.yaml > /dev/null
+      - name: Compile
+        working-directory: example
+        run: esphome compile samsung-fridge.yaml

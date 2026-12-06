@@ -1,0 +1,55 @@
+# Complete device config. Copy this file, create secrets.yaml (see secrets.yaml.example), then:
+#   esphome run samsung-fridge.yaml
+
+substitutions:
+  # Remove this line to use the published GitHub version.
+  samsung_rf_fridge_source: ../components
+
+packages:
+  samsung_fridge: !include ../packages/samsung_rf_fridge.yaml
+  # Published:  samsung_fridge: github://daweizhangau/esphome-samsung-rf-fridge/packages/samsung_rf_fridge.yaml@main
+
+esphome:
+  name: samsung-fridge
+  friendly_name: Fridge
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Samsung-Fridge"
+    password: !secret fallback_ap_password
+
+captive_portal:
+
+sensor:
+  - platform: wifi_signal
+    name: "Wi-Fi signal"
+    update_interval: 60s
+    entity_category: diagnostic
+
+button:
+  - platform: restart
+    name: "ESPHome Controller Restart"   # restarts only the ESP32, never the fridge
+    entity_category: diagnostic
+
+# Example override: package settings merge with yours, so rename or remove entities like this.
+# samsung_rf_fridge:
+#   door_alarm:
+#     name: "Fridge door alarm"
+#   icons_raw: !remove

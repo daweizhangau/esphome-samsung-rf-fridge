@@ -1,0 +1,66 @@
+# Samsung RF-series French-door fridge: every entity, with default names.
+#
+#   packages:
+#     samsung_fridge: github://daweizhangau/esphome-samsung-rf-fridge/packages/samsung_rf_fridge.yaml@main
+#
+# Wiring defaults (ESP32): GPIO16 <- main board TX, GPIO17 -> main board RX. See docs/hardware.md.
+# Override pins or names with substitutions or `!extend` (see README).
+
+substitutions:
+  samsung_rf_fridge_source: github://daweizhangau/esphome-samsung-rf-fridge@main
+  fridge_bus_rx_pin: "16"
+  fridge_main_tx_pin: "17"
+
+external_components:
+  - source: ${samsung_rf_fridge_source}
+    components: [samsung_rf_fridge]
+
+samsung_rf_fridge:
+  id: fridge_bus
+  inline: true          # the ESP answers the main board's polls (no physical display on the bus)
+  bus_rx_pin: ${fridge_bus_rx_pin}
+  main_tx_pin: ${fridge_main_tx_pin}
+  keep_celsius: true    # if the panel is ever switched to °F, switch it back to °C
+
+  # Controls
+  fridge:
+    name: "Fridge"
+    visual: {min_temperature: 1, max_temperature: 7, temperature_step: 1}
+  freezer:
+    name: "Freezer"
+    visual: {min_temperature: -23, max_temperature: -14, temperature_step: 1}
+  ice_maker:
+    name: "Ice maker"
+  key_injection:
+    name: "Key injection"
+    restore_mode: ALWAYS_ON   # turn off in Home Assistant to freeze all control
+
+  # State
+  fridge_door:
+    name: "Fridge door"
+    filters:
+      - delayed_on: 500ms
+  door_alarm:
+    name: "Door open too long"
+  fridge_setpoint:
+    name: "Fridge setpoint"
+  freezer_setpoint:
+    name: "Freezer setpoint"
+  ice_maker_actual:
+    name: "Ice maker (actual)"
+  temperature_unit:
+    name: "Panel temperature unit"
+  pending_change:
+    name: "Pending change"
+
+  # Diagnostics
+  screen:
+    name: "Display screen"
+  main_bus_ok:
+    name: "Main board polling"
+  icons_raw:
+    name: "Icons raw"
+    disabled_by_default: true
+  digits_raw:
+    name: "Digits raw"
+    disabled_by_default: true
